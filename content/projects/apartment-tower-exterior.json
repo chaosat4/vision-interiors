@@ -1,0 +1,18 @@
+{
+  "title": "Apartment Tower Exterior",
+  "category": "exteriors",
+  "brief": "A residential apartment tower with planted balconies, shown in day and night views.",
+  "overview": [
+    "A residential apartment tower with planted balconies, shown in day and night views. Exterior design by Vision Interiors.",
+    "Facades are studied in day and night views so form, material, and lighting are resolved before construction begins."
+  ],
+  "services": [
+    "Architecture",
+    "Exterior Design",
+    "3D Visualisation"
+  ],
+  "featured": true,
+  "layout": "portrait",
+  "order": 20,
+  "coverImage": "00-apartment-tower-exterior.jpg"
+}

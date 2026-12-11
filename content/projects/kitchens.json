@@ -1,0 +1,18 @@
+{
+  "title": "Kitchens",
+  "category": "residential",
+  "brief": "Modular kitchens planned around workflow, storage, and durable finishes.",
+  "overview": [
+    "Modular kitchens planned around workflow, storage, and durable finishes. Designed by Vision Interiors for residential clients.",
+    "From the first plan to the final material selection, every choice follows one idea: homes that are beautiful and easy to live in."
+  ],
+  "services": [
+    "Interior Design",
+    "3D Visualisation",
+    "Turnkey Execution"
+  ],
+  "featured": false,
+  "layout": "standard",
+  "order": 106,
+  "coverImage": "00-kitchens.jpg"
+}

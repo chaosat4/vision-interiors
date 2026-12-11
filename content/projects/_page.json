@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Projects | Vision Interiors",
-    "description": "Explore residential, hotel and banquet, and commercial projects by Vision Interiors."
+    "description": "Explore residential, hotel and banquet, commercial, and exterior design projects by Vision Interiors, Noida."
   },
   "eyebrow": "Selected Work",
   "heading": "Spaces With A Point Of View",
-  "description": "A considered collection of residences, hospitality environments, and commercial spaces—each shaped around its own people, purpose, and sense of place.",
+  "description": "Homes, hotels and banquets, offices, restaurants, and facades from more than 17 years of design practice, each shaped around its own people and purpose.",
   "collectionLabel": "Project Collection",
   "filtersLabel": "Filter projects by category",
   "emptyMessage": "No projects are available in this category yet.",
@@ -13,11 +13,12 @@
     { "slug": "all", "label": "All" },
     { "slug": "residential", "label": "Residential" },
     { "slug": "hotel-banquets", "label": "Hotel & Banquets" },
-    { "slug": "commercial", "label": "Commercial" }
+    { "slug": "commercial", "label": "Commercial" },
+    { "slug": "exteriors", "label": "Exteriors" }
   ],
   "featuredWorks": {
     "eyebrow": "Curated Portfolio",
     "heading": "Featured Works",
-    "description": "A selection of residential, hospitality, and commercial projects where material warmth, spatial clarity, and timeless proportion come together."
+    "description": "A selection of residential, hospitality, commercial, and exterior projects where material warmth, spatial clarity, and careful detailing come together."
   }
 }

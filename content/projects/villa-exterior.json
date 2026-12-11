@@ -1,0 +1,18 @@
+{
+  "title": "Villa Exterior",
+  "category": "exteriors",
+  "brief": "A villa facade shown in day and night views, with alternative design options.",
+  "overview": [
+    "A villa facade shown in day and night views, with alternative design options. Exterior design by Vision Interiors.",
+    "Facades are studied in day and night views so form, material, and lighting are resolved before construction begins."
+  ],
+  "services": [
+    "Architecture",
+    "Exterior Design",
+    "3D Visualisation"
+  ],
+  "featured": false,
+  "layout": "wide",
+  "order": 457,
+  "coverImage": "00-villa-exterior.jpg"
+}

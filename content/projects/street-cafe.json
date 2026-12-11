@@ -1,0 +1,18 @@
+{
+  "title": "Street Cafe",
+  "category": "commercial",
+  "brief": "A casual street cafe designed to draw in passers-by.",
+  "overview": [
+    "A casual street cafe designed to draw in passers-by. Designed by Vision Interiors for commercial clients.",
+    "Commercial spaces are planned around how people work, meet, and serve customers, with finishes that stay smart over time."
+  ],
+  "services": [
+    "Interior Design",
+    "3D Visualisation",
+    "Turnkey Execution"
+  ],
+  "featured": false,
+  "layout": "wide",
+  "order": 352,
+  "coverImage": "00-street-cafe.jpg"
+}

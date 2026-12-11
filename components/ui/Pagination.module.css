@@ -1,0 +1,62 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page,
+.step {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgb(226 207 178 / 22%);
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(214 195 165 / 82%);
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease;
+}
+
+.page:hover,
+.step:hover:not(:disabled),
+.page[data-active="true"] {
+  border-color: rgb(229 211 183 / 66%);
+  background-color: rgb(228 210 182 / 94%);
+  color: rgb(20 17 14 / 94%);
+}
+
+.step:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.page:focus-visible,
+.step:focus-visible {
+  outline: 1px solid rgb(239 224 202 / 90%);
+  outline-offset: 3px;
+}
+
+.ellipsis {
+  min-width: 1.5rem;
+  color: rgb(166 144 115 / 68%);
+  text-align: center;
+}

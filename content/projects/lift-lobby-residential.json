@@ -1,0 +1,18 @@
+{
+  "title": "Residential Lift Lobby",
+  "category": "residential",
+  "brief": "An entrance lobby that sets the tone for the residence.",
+  "overview": [
+    "An entrance lobby that sets the tone for the residence. Designed by Vision Interiors for residential clients.",
+    "From the first plan to the final material selection, every choice follows one idea: homes that are beautiful and easy to live in."
+  ],
+  "services": [
+    "Interior Design",
+    "3D Visualisation",
+    "Turnkey Execution"
+  ],
+  "featured": false,
+  "layout": "standard",
+  "order": 116,
+  "coverImage": "00-lift-lobby-residential.jpg"
+}

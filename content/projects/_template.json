@@ -1,7 +1,7 @@
 {
   "title": "Project Name",
   "category": "residential",
-  "location": "City or Area",
+  "location": "City or Area (optional, remove if unknown)",
   "year": "2026",
   "area": "0 sq. ft.",
   "brief": "One short sentence introducing the project.",

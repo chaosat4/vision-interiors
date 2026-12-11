@@ -9,13 +9,15 @@ const PROJECT_CATEGORIES = new Set([
   "residential",
   "hotel-banquets",
   "commercial",
+  "exteriors",
 ]);
 const PROJECT_LAYOUTS = new Set(["feature", "wide", "portrait", "standard"]);
 
 export type ProjectCategory =
   | "residential"
   | "hotel-banquets"
-  | "commercial";
+  | "commercial"
+  | "exteriors";
 
 export type ProjectFilter = "all" | ProjectCategory;
 
@@ -34,9 +36,9 @@ export type ProjectItem = {
   title: string;
   category: ProjectCategory;
   categoryLabel: string;
-  location: string;
-  year: string;
-  area: string;
+  location?: string;
+  year?: string;
+  area?: string;
   brief: string;
   overview: string[];
   services: string[];
@@ -77,9 +79,9 @@ export type ProjectsSettings = ProjectsPageContent & {
 type ProjectFile = {
   title: string;
   category: ProjectCategory;
-  location: string;
-  year: string;
-  area: string;
+  location?: string;
+  year?: string;
+  area?: string;
   brief: string;
   overview: string[];
   services: string[];
@@ -106,6 +108,24 @@ function requiredString(
 
   if (typeof value !== "string" || !value.trim()) {
     fail(fileName, `"${key}" must be a non-empty line of text.`);
+  }
+
+  return value.trim();
+}
+
+function optionalString(
+  record: Record<string, unknown>,
+  key: string,
+  fileName: string,
+): string | undefined {
+  const value = record[key];
+
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (typeof value !== "string" || !value.trim()) {
+    fail(fileName, `"${key}" must be a non-empty line of text or removed.`);
   }
 
   return value.trim();
@@ -152,7 +172,7 @@ function parseProjectFile(value: unknown, fileName: string): ProjectFile {
   const coverImage = value.coverImage;
 
   if (!PROJECT_CATEGORIES.has(category)) {
-    fail(fileName, '"category" must be residential, hotel-banquets, or commercial.');
+    fail(fileName, '"category" must be residential, hotel-banquets, commercial, or exteriors.');
   }
 
   if (!PROJECT_LAYOUTS.has(layout)) {
@@ -177,9 +197,9 @@ function parseProjectFile(value: unknown, fileName: string): ProjectFile {
   return {
     title: requiredString(value, "title", fileName),
     category: category as ProjectCategory,
-    location: requiredString(value, "location", fileName),
-    year: requiredString(value, "year", fileName),
-    area: requiredString(value, "area", fileName),
+    location: optionalString(value, "location", fileName),
+    year: optionalString(value, "year", fileName),
+    area: optionalString(value, "area", fileName),
     brief: requiredString(value, "brief", fileName),
     overview: requiredStringArray(value, "overview", fileName),
     services: requiredStringArray(value, "services", fileName),
@@ -256,6 +276,10 @@ async function readProjectImages(
 function categoryLabel(category: ProjectCategory): string {
   if (category === "hotel-banquets") {
     return "Hotel & Banquets";
+  }
+
+  if (category === "exteriors") {
+    return "Exteriors";
   }
 
   return category.charAt(0).toUpperCase() + category.slice(1);

@@ -1,0 +1,18 @@
+{
+  "title": "Home Studio",
+  "category": "residential",
+  "brief": "A private studio space designed for focus and creativity.",
+  "overview": [
+    "A private studio space designed for focus and creativity. Designed by Vision Interiors for residential clients.",
+    "From the first plan to the final material selection, every choice follows one idea: homes that are beautiful and easy to live in."
+  ],
+  "services": [
+    "Interior Design",
+    "3D Visualisation",
+    "Turnkey Execution"
+  ],
+  "featured": false,
+  "layout": "standard",
+  "order": 115,
+  "coverImage": "00-home-studio.jpg"
+}

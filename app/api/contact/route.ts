@@ -3,11 +3,10 @@ import { NextResponse } from "next/server";
 import { contactContent } from "@/content/contact/contact";
 
 /**
- * Contact brief intake.
- *
- * TODO: this handler validates and logs the brief but does not deliver it yet.
- * Wire an email provider (Resend, SendGrid, SES, ...) where `deliverBrief` is
- * called below, and move credentials into environment variables.
+ * Contact brief intake. Briefs are emailed through Resend's REST API.
+ * Configure RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL (see
+ * .env.example). Without them, briefs are only logged in development and the
+ * request fails in production so no enquiry is silently lost.
  */
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,6 +40,63 @@ function getDetailFields() {
 
 function asTrimmedString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function deliverBrief(brief: Record<string, string>): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_TO_EMAIL;
+  const from = process.env.CONTACT_FROM_EMAIL;
+
+  if (!apiKey || !to || !from) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("[contact] email delivery is not configured; brief not sent.");
+      return false;
+    }
+
+    console.info("[contact] email not configured, brief logged only", brief);
+    return true;
+  }
+
+  const rows = Object.entries(brief)
+    .map(
+      ([key, value]) =>
+        `<tr><td style="padding:4px 12px 4px 0"><strong>${escapeHtml(key)}</strong></td><td>${escapeHtml(value)}</td></tr>`,
+    )
+    .join("");
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: to.split(",").map((address) => address.trim()),
+        reply_to: brief.email || undefined,
+        subject: `New project enquiry from ${brief.name || "website visitor"}`,
+        html: `<table>${rows}</table>`,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error("[contact] email provider rejected the brief", response.status);
+    }
+
+    return response.ok;
+  } catch (error) {
+    console.error("[contact] email delivery failed", error);
+    return false;
+  }
 }
 
 export async function POST(request: Request) {
@@ -122,8 +178,14 @@ export async function POST(request: Request) {
     ...details,
   };
 
-  // TODO: replace with real delivery (email provider / CRM webhook).
-  console.info("[contact] brief received", brief);
+  const delivered = await deliverBrief(brief);
+
+  if (!delivered) {
+    return NextResponse.json(
+      { ok: false, message: contactContent.errors.submitFailed },
+      { status: 502 },
+    );
+  }
 
   return NextResponse.json({ ok: true }, { status: 200 });
 }

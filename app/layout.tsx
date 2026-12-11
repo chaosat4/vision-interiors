@@ -18,8 +18,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://visioninteriors.org.in",
   ),
-  title: "Vision Interiors",
-  description: "Architecture and interior design studio.",
+  title: {
+    default: "Vision Interiors | Architecture and Interior Design Company in Noida",
+    template: "%s",
+  },
+  description:
+    "Vision Interiors is a Noida architecture and interior design company with 17+ years of experience in residential, hotel and banquet, and commercial projects.",
+  openGraph: {
+    siteName: "Vision Interiors",
+    type: "website",
+    locale: "en_IN",
+  },
   icons: {
     icon: [{ url: "/visison-favicon.png", type: "image/png" }],
     shortcut: "/visison-favicon.png",

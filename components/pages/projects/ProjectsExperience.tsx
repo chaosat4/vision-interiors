@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
+import Pagination from "@/components/ui/Pagination";
 import SiteNav from "@/components/ui/SiteNav";
 import type { NavigationItem } from "@/content/content";
 import type {
@@ -26,6 +27,8 @@ type ProjectsExperienceProps = {
   ctaLabel: string;
 };
 
+const PROJECTS_PER_PAGE = 12;
+
 export default function ProjectsExperience({
   content,
   projects,
@@ -34,6 +37,8 @@ export default function ProjectsExperience({
   ctaLabel,
 }: ProjectsExperienceProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
+  const [page, setPage] = useState(1);
+  const collectionRef = useRef<HTMLDivElement>(null);
 
   const visibleProjects = useMemo(
     () =>
@@ -41,6 +46,16 @@ export default function ProjectsExperience({
         ? projects
         : projects.filter((project) => project.category === activeFilter),
     [activeFilter, projects],
+  );
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(visibleProjects.length / PROJECTS_PER_PAGE),
+  );
+  const pageStart = (page - 1) * PROJECTS_PER_PAGE;
+  const pagedProjects = visibleProjects.slice(
+    pageStart,
+    pageStart + PROJECTS_PER_PAGE,
   );
 
   const heroProject = projects[0];
@@ -86,7 +101,7 @@ export default function ProjectsExperience({
         </p>
       </header>
 
-      <div className={styles.collection}>
+      <div className={styles.collection} ref={collectionRef}>
         <div className={styles.collectionHeader}>
           <p className={styles.collectionLabel}>{content.collectionLabel}</p>
 
@@ -103,6 +118,7 @@ export default function ProjectsExperience({
                 key={category.slug}
                 onClick={() => {
                   setActiveFilter(category.slug);
+                  setPage(1);
                 }}
                 type="button"
               >
@@ -117,8 +133,8 @@ export default function ProjectsExperience({
         </div>
 
         {visibleProjects.length > 0 ? (
-          <div className={styles.grid} key={activeFilter}>
-            {visibleProjects.map((project, index) => (
+          <div className={styles.grid} key={`${activeFilter}-${page}`}>
+            {pagedProjects.map((project, index) => (
               <Link
                 aria-label={`View ${project.title}`}
                 className={styles.card}
@@ -138,14 +154,15 @@ export default function ProjectsExperience({
                 <span aria-hidden className={styles.cardVeil} />
 
                 <span className={styles.cardIndex}>
-                  {String(index + 1).padStart(2, "0")}
+                  {String(pageStart + index + 1).padStart(2, "0")}
                 </span>
 
                 <span className={styles.cardCopy}>
                   <span className={styles.cardCategory}>{project.categoryLabel}</span>
                   <span className={styles.cardTitle}>{project.title}</span>
                   <span className={styles.cardMeta}>
-                    {project.location} / {project.year}
+                    {[project.location, project.year].filter(Boolean).join(" / ") ||
+                      `${project.gallery.length} images`}
                   </span>
                 </span>
 
@@ -158,6 +175,19 @@ export default function ProjectsExperience({
         ) : (
           <p className={styles.empty}>{content.emptyMessage}</p>
         )}
+
+        <Pagination
+          currentPage={page}
+          label="Projects pagination"
+          onPageChange={(next) => {
+            setPage(next);
+            collectionRef.current?.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }}
+          totalPages={totalPages}
+        />
       </div>
     </section>
   );

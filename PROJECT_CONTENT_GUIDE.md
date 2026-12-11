@@ -37,7 +37,8 @@ removed, the first image alphabetically is used.
 
 ## Project options
 
-- `category` must be `residential`, `hotel-banquets`, or `commercial`.
+- `category` must be `residential`, `hotel-banquets`, `commercial`, or `exteriors`.
+- `location`, `year`, and `area` are optional. Leave them out if unknown.
 - `featured` is `true` to show the project on the homepage or `false` to show
   it only on the Projects page.
 - `order` is a number. Lower numbers appear first.

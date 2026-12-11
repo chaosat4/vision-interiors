@@ -540,7 +540,15 @@ export default function HomeExperience({ content }: HomeExperienceProps) {
 
             <div>
               <p className={styles.ratingLabel}>{content.stat.label}</p>
-              <p className={styles.ratingDetail}>{content.stat.detail}</p>
+              <p className={styles.ratingDetail}>
+                <a
+                  href={content.stat.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {content.stat.detail}
+                </a>
+              </p>
             </div>
           </div>
         </aside>

@@ -5,10 +5,13 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import Pagination from "@/components/ui/Pagination";
 import type { GalleryContent } from "@/content/gallery/gallery";
 import type { GalleryImage } from "@/lib/gallery";
 
 import styles from "./GalleryExperience.module.css";
+
+const IMAGES_PER_PAGE = 24;
 
 type GalleryExperienceProps = {
   content: GalleryContent;
@@ -19,6 +22,7 @@ export default function GalleryExperience({
   content,
   images,
 }: GalleryExperienceProps) {
+  const [page, setPage] = useState(1);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [revealedTiles, setRevealedTiles] = useState<Set<number>>(new Set());
   const [loadedTiles, setLoadedTiles] = useState<Set<string>>(new Set());
@@ -28,6 +32,10 @@ export default function GalleryExperience({
   const tileRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const total = images.length;
+  const totalPages = Math.max(1, Math.ceil(total / IMAGES_PER_PAGE));
+  const pageStart = (page - 1) * IMAGES_PER_PAGE;
+  const pagedImages = images.slice(pageStart, pageStart + IMAGES_PER_PAGE);
+  const gridRef = useRef<HTMLUListElement>(null);
   const activeImage = activeIndex === null ? null : images[activeIndex];
 
   const markLoaded = useCallback((fileName: string) => {
@@ -87,7 +95,7 @@ export default function GalleryExperience({
     return () => {
       observer.disconnect();
     };
-  }, [total]);
+  }, [total, page]);
 
   const close = useCallback(() => {
     setActiveIndex(null);
@@ -229,8 +237,10 @@ export default function GalleryExperience({
           </p>
         </section>
       ) : (
-        <ul className={styles.grid}>
-          {images.map((image, index) => {
+        <>
+        <ul className={styles.grid} ref={gridRef}>
+          {pagedImages.map((image, offset) => {
+            const index = pageStart + offset;
             const isLoaded = loadedTiles.has(image.fileName);
 
             return (
@@ -286,6 +296,17 @@ export default function GalleryExperience({
             );
           })}
         </ul>
+
+        <Pagination
+          currentPage={page}
+          label="Gallery pagination"
+          onPageChange={(next) => {
+            setPage(next);
+            gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          totalPages={totalPages}
+        />
+        </>
       )}
 
       <dialog

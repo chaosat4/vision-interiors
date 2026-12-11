@@ -1,0 +1,18 @@
+{
+  "title": "Restaurant II",
+  "category": "commercial",
+  "brief": "A restaurant with comfortable seating and warm lighting.",
+  "overview": [
+    "A restaurant with comfortable seating and warm lighting. Designed by Vision Interiors for commercial clients.",
+    "Commercial spaces are planned around how people work, meet, and serve customers, with finishes that stay smart over time."
+  ],
+  "services": [
+    "Interior Design",
+    "3D Visualisation",
+    "Turnkey Execution"
+  ],
+  "featured": false,
+  "layout": "standard",
+  "order": 350,
+  "coverImage": "00-restaurant-two.jpg"
+}

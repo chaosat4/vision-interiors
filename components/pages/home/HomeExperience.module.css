@@ -511,3 +511,9 @@
     display: none;
   }
 }
+
+.ratingDetail a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

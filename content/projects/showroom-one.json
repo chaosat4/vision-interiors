@@ -1,0 +1,18 @@
+{
+  "title": "Showroom I",
+  "category": "commercial",
+  "brief": "A retail showroom designed to display products at their best.",
+  "overview": [
+    "A retail showroom designed to display products at their best. Designed by Vision Interiors for commercial clients.",
+    "Commercial spaces are planned around how people work, meet, and serve customers, with finishes that stay smart over time."
+  ],
+  "services": [
+    "Interior Design",
+    "3D Visualisation",
+    "Turnkey Execution"
+  ],
+  "featured": false,
+  "layout": "standard",
+  "order": 353,
+  "coverImage": "00-showroom-one.jpg"
+}

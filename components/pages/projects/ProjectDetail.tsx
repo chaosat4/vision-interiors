@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import ProjectGallery from "@/components/pages/projects/ProjectGallery";
 import SiteNav from "@/components/ui/SiteNav";
 import type { NavigationItem } from "@/content/content";
 import type { ProjectItem } from "@/lib/projects";
@@ -27,6 +28,8 @@ export default function ProjectDetail({
   navigation,
   ctaLabel,
 }: ProjectDetailProps) {
+  const heroMeta = [project.location, project.year].filter(Boolean).join(" / ");
+
   return (
     <article className={styles.page}>
       <section className={styles.hero} id="top">
@@ -55,9 +58,7 @@ export default function ProjectDetail({
             {project.categoryLabel} / {String(projectNumber).padStart(2, "0")}
           </p>
           <h1>{project.title}</h1>
-          <p className={styles.heroMeta}>
-            {project.location} <span>/</span> {project.year}
-          </p>
+          {heroMeta ? <p className={styles.heroMeta}>{heroMeta}</p> : null}
         </div>
 
         <a className={styles.scrollCue} href="#overview" aria-label="Read project overview">
@@ -83,17 +84,27 @@ export default function ProjectDetail({
               <dt>Category</dt>
               <dd>{project.categoryLabel}</dd>
             </div>
+            {project.location ? (
+              <div>
+                <dt>Location</dt>
+                <dd>{project.location}</dd>
+              </div>
+            ) : null}
+            {project.year ? (
+              <div>
+                <dt>Year</dt>
+                <dd>{project.year}</dd>
+              </div>
+            ) : null}
+            {project.area ? (
+              <div>
+                <dt>Area</dt>
+                <dd>{project.area}</dd>
+              </div>
+            ) : null}
             <div>
-              <dt>Location</dt>
-              <dd>{project.location}</dd>
-            </div>
-            <div>
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
-            </div>
-            <div>
-              <dt>Area</dt>
-              <dd>{project.area}</dd>
+              <dt>Images</dt>
+              <dd>{project.gallery.length}</dd>
             </div>
             <div>
               <dt>Scope</dt>
@@ -109,23 +120,7 @@ export default function ProjectDetail({
           <h2>Material, Light, And Atmosphere</h2>
         </header>
 
-        <div className={styles.galleryGrid}>
-          {project.gallery.map((image, index) => (
-            <figure className={styles.galleryItem} key={`${image.src}-${index}`}>
-              <Image
-                alt={image.alt}
-                className={styles.galleryImage}
-                fill
-                sizes="(max-width: 720px) 94vw, (max-width: 1100px) 50vw, 60vw"
-                src={image.src}
-              />
-              <figcaption>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {image.alt}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <ProjectGallery images={project.gallery} />
       </section>
 
       <Link className={styles.nextProject} href={nextProject.href}>
@@ -141,7 +136,7 @@ export default function ProjectDetail({
           <span className={styles.nextLabel}>Next Project</span>
           <span className={styles.nextTitle}>{nextProject.title}</span>
           <span className={styles.nextMeta}>
-            {nextProject.categoryLabel} / {nextProject.location}
+            {[nextProject.categoryLabel, nextProject.location].filter(Boolean).join(" / ")}
           </span>
         </span>
         <span aria-hidden className={styles.nextArrow}>→</span>

@@ -201,7 +201,7 @@ export const contactContent: ContactContent = {
           name: "location",
           label: "Project Location (optional)",
           type: "text",
-          placeholder: "Jubilee Hills, Hyderabad",
+          placeholder: "Sector 62, Noida",
           required: false,
           maxLength: 120,
           autoComplete: "address-level2",
@@ -237,7 +237,7 @@ export const contactContent: ContactContent = {
   },
   errors: {
     submitFailed:
-      "We could not send your brief just now. Please try again, or email us directly at studio@visioninteriors.in.",
+      "We could not send your brief just now. Please try again, or email us directly at info@visioninteriors.org.in.",
     retryLabel: "Try Again",
   },
   navigation: {
@@ -250,24 +250,30 @@ export const contactContent: ContactContent = {
       {
         slug: "address",
         label: "Address",
-        value: "4th Floor, Cyber Heights, Road No. 2, Banjara Hills, Hyderabad 500034",
+        value: "C-104, Block A, Sector 43, Noida, Uttar Pradesh 201303",
       },
       {
         slug: "email",
         label: "Email",
-        value: "studio@visioninteriors.in",
-        href: "mailto:studio@visioninteriors.in",
+        value: "info@visioninteriors.org.in",
+        href: "mailto:info@visioninteriors.org.in",
       },
       {
         slug: "phone",
         label: "Phone",
-        value: "+91 40 4855 2100",
-        href: "tel:+914048552100",
+        value: "+91 87799 11603",
+        href: "tel:+918779911603",
       },
       {
         slug: "hours",
         label: "Hours",
-        value: "Monday to Saturday, 10:00am – 6:30pm IST",
+        value: "Monday to Saturday, 10:00am – 6:00pm IST",
+      },
+      {
+        slug: "instagram",
+        label: "Instagram",
+        value: "@visioninteriors_studio",
+        href: "https://www.instagram.com/visioninteriors_studio/",
       },
     ],
   },

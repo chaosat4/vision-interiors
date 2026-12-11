@@ -1,0 +1,18 @@
+{
+  "title": "Resort II",
+  "category": "hotel-banquets",
+  "brief": "A resort with cottages, a restaurant, and a banquet hall designed as one hospitality destination.",
+  "overview": [
+    "A resort with cottages, a restaurant, and a banquet hall designed as one hospitality destination. Designed by Vision Interiors for the hospitality sector.",
+    "Hospitality spaces need to impress guests and stand up to daily use, so materials and details are chosen for both."
+  ],
+  "services": [
+    "Interior Design",
+    "3D Visualisation",
+    "Turnkey Execution"
+  ],
+  "featured": false,
+  "layout": "standard",
+  "order": 220,
+  "coverImage": "00-resort-two.jpg"
+}

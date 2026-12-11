@@ -55,7 +55,7 @@ export default function ClientTestimonials({
               {testimonials.items.map((item, index) => {
                 const isActive = index === safeActiveIndex;
                 const portraitStyle = {
-                  backgroundImage: `url(${item.personImageUrl})`,
+                  backgroundImage: `url(${item.detailImageUrl})`,
                 } as CSSProperties;
 
                 return (
@@ -65,7 +65,7 @@ export default function ClientTestimonials({
                     key={item.slug}
                   >
                     <div
-                      aria-label={item.personImageAlt}
+                      aria-label={item.detailImageAlt}
                       className={styles.clientImage}
                       role="img"
                       style={portraitStyle}
