@@ -24,6 +24,8 @@ export default function MeetTheTeam({ team }: MeetTheTeamProps) {
     [safeActiveIndex],
   );
 
+  const hasBios = team.members.some((member) => Boolean(member.bio));
+
   if (team.members.length === 0) {
     return null;
   }
@@ -82,6 +84,29 @@ export default function MeetTheTeam({ team }: MeetTheTeamProps) {
                 })}
               </div>
             </div>
+
+            {hasBios ? (
+              <div className={styles.bioStack}>
+                {team.members.map((member, index) => {
+                  const isActive = index === safeActiveIndex;
+
+                  return (
+                    <div
+                      aria-hidden={!isActive}
+                      className={styles.bio}
+                      data-active={isActive}
+                      key={`bio-${member.slug}`}
+                    >
+                      <p className={styles.bioName}>
+                        {member.name}
+                        <span className={styles.bioRole}>{member.role}</span>
+                      </p>
+                      {member.bio ? <p className={styles.bioText}>{member.bio}</p> : null}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

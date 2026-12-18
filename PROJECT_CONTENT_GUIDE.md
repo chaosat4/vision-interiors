@@ -41,9 +41,13 @@ removed, the first image alphabetically is used.
 - `location`, `year`, and `area` are optional. Leave them out if unknown.
 - `featured` is `true` to show the project on the homepage or `false` to show
   it only on the Projects page.
-- `order` is a number. Lower numbers appear first.
-- `layout` can be `feature`, `wide`, `portrait`, or `standard` and controls the
-  desktop bento-card shape.
+- `order` is a number. Lower numbers appear first. Orders are grouped by
+  category in hundreds (residential 100s, hotel & banquets 200s, commercial
+  300s, exteriors 400s) and spaced by 10, so a new project can slot between two
+  existing ones, for example `125` between `120` and `130`.
+- `layout` must still be `feature`, `wide`, `portrait`, or `standard`, but it no
+  longer changes the card shape: the bento grid now sizes cards automatically so
+  it never leaves empty spaces.
 - `overview` contains the paragraphs on the project detail page.
 - `services` contains the services shown in the project facts.
 

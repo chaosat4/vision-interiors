@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import Pagination from "@/components/ui/Pagination";
+import { bentoPlacements, bentoStyle } from "@/lib/bento";
 import type { ProjectImage } from "@/lib/projects";
 
 import styles from "./ProjectDetail.module.css";
@@ -20,12 +21,17 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
   const totalPages = Math.max(1, Math.ceil(images.length / IMAGES_PER_PAGE));
   const start = (page - 1) * IMAGES_PER_PAGE;
   const pageImages = images.slice(start, start + IMAGES_PER_PAGE);
+  const placements = bentoPlacements(pageImages.length);
 
   return (
     <div ref={sectionRef}>
       <div className={styles.galleryGrid} key={page}>
         {pageImages.map((image, index) => (
-          <figure className={styles.galleryItem} key={image.src}>
+          <figure
+            className={styles.galleryItem}
+            key={image.src}
+            style={bentoStyle(placements[index])}
+          >
             <Image
               alt={image.alt}
               className={styles.galleryImage}

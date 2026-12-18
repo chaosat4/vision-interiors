@@ -35,6 +35,23 @@ export type AboutPageContent = {
   footer: typeof homeContent.footer;
 };
 
+const teamBios: Record<string, string> = {
+  "varsha-s-kumar":
+    "With 20 years of experience as an interior designer and founder, she has established herself as a visionary in the field of interior design. Her journey began with a passion for creating spaces that are both beautiful and functional, and over the years, she has refined her expertise across a diverse range of projects. As a founder, she has led her team with a commitment to innovation and excellence, always staying ahead of industry trends and incorporating the latest technologies into her designs.",
+  "bipul-k-singh":
+    "With 27 years of experience in architecture, he has refined his skills across a diverse range of projects, from residential and commercial buildings to complex institutional designs. His approach is marked by a commitment to sustainability, thoughtful design solutions, and a deep understanding of clients' needs and aspirations.",
+  "ratnesh-rai":
+    "With 8 years of experience as a 3D visualizer, he has developed strong expertise in bringing architectural and interior designs to life through detailed and realistic visualizations. His journey in the field began with a passion for creating immersive and accurate 3D representations that help clients and stakeholders visualize concepts with clarity and precision.",
+  "sakshi-tiwari":
+    "With 5 years of experience as a 2D designer, she has cultivated a strong foundation in creating compelling visual content that effectively communicates ideas and engages audiences. Her journey in design began with a passion for graphic arts, and over the years, she has honed her skills in various aspects of 2D design, including branding, illustration, and layout design.",
+  anurag:
+    "As a 3D visualizer, he turns plans and mood boards into lifelike renders that let clients walk through a space before a single wall goes up. With a keen eye for lighting, materials, and composition, he works closely with the design team to refine every detail, so clients can make confident decisions early in the project.",
+  somraj:
+    "As a designer, he brings fresh ideas and careful attention to detail to every project. From space planning and material selection to working drawings, he helps translate each client's vision into practical, well-resolved designs, working hand in hand with the architects and visualizers to keep every concept true to its intent.",
+  "devendra-choudhary":
+    "As our site supervisor, he is the bridge between the drawing board and the finished space. He coordinates contractors, craftsmen, and material deliveries on site, keeps a close watch on quality and timelines, and makes sure every detail is executed exactly as designed, so what our clients approve is what gets built.",
+};
+
 export const aboutPageContent: AboutPageContent = {
   meta: {
     title: "About Us | Vision Interiors",
@@ -67,7 +84,14 @@ export const aboutPageContent: AboutPageContent = {
     statement:
       "Whether transforming a cosy home or a bustling commercial space, we strive to create environments that inspire and delight.",
   },
-  team: homeContent.team,
+  team: {
+    ...homeContent.team,
+    heading: "Our Core Team",
+    members: homeContent.team.members.map((member) => ({
+      ...member,
+      bio: teamBios[member.slug],
+    })),
+  },
   finalCta: homeContent.finalCta,
   footer: homeContent.footer,
 };
