@@ -100,9 +100,7 @@ const MOBILE_CARD_TIMELINES: FloatingTimeline[] = [
   },
 ];
 
-const SIDE_CARD_VEIL_WEIGHT = 0.45;
-
-const POSITION_CLASSES =[styles.leftCard, styles.centerCard, styles.rightCard];
+const POSITION_CLASSES = [styles.leftCard, styles.centerCard, styles.rightCard];
 
 type AboutVisionProps = {
   about: AboutContent;
@@ -293,8 +291,6 @@ export default function AboutVision({ about }: AboutVisionProps) {
         const timelineSet = isCompact ? MOBILE_CARD_TIMELINES : CARD_TIMELINES;
         const timeline = timelineSet[index] ?? timelineSet[timelineSet.length - 1];
         const motion = projectFloatingCard(progress, timeline);
-        // The centre card travels straight through the copy; the side cards only clip its edges.
-        const veilWeight = index === 1 ? 1 : SIDE_CARD_VEIL_WEIGHT;
 
         const cardStyle = {
           "--card-x": `${motion.x}vw`,
@@ -315,17 +311,10 @@ export default function AboutVision({ about }: AboutVisionProps) {
           cardClass: POSITION_CLASSES[index] ?? POSITION_CLASSES[POSITION_CLASSES.length - 1],
           cardStyle,
           imageStyle,
-          veil: motion.opacity * veilWeight,
         };
       }),
     [about.images, isCompact, progress],
   );
-
-  // A frosted plate fades in behind the copy while a card is passing under it,
-  // so the text stays readable without hiding the images.
-  const plateStyle = {
-    "--veil": Math.max(0, ...floatingCards.map((card) => card.veil)).toFixed(3),
-  } as CSSProperties;
 
   return (
     <section className={styles.section} id="about" ref={sectionRef}>
@@ -345,15 +334,13 @@ export default function AboutVision({ about }: AboutVisionProps) {
         </div>
 
         <div className={styles.content}>
-          <div className={styles.plate} style={plateStyle}>
-            <p className={styles.eyebrow}>{about.eyebrow}</p>
-            <h2>{about.heading}</h2>
-            <p className={styles.description}>{about.description}</p>
+          <p className={styles.eyebrow}>{about.eyebrow}</p>
+          <h2>{about.heading}</h2>
+          <p className={styles.description}>{about.description}</p>
 
-            <a className={styles.cta} href={about.ctaHref}>
-              {about.ctaLabel}
-            </a>
-          </div>
+          <a className={styles.cta} href={about.ctaHref}>
+            {about.ctaLabel}
+          </a>
         </div>
       </div>
     </section>

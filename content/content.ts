@@ -92,8 +92,6 @@ export type FooterLink = {
 };
 
 export type FooterContent = {
-  imageUrl: string;
-  imageAlt: string;
   navigationHeading: string;
   navigationLinks: FooterLink[];
   infoHeading: string;
@@ -278,18 +276,18 @@ export const homeContent: HomeBaseContent = {
         imageAlt: "Portrait of 3D visualizer Anurag.",
       },
       {
-        slug: "somraj",
-        role: "Designer",
-        name: "Somraj",
-        imageUrl: "/team/somraj.jpg",
-        imageAlt: "Portrait of designer Somraj.",
-      },
-      {
         slug: "devendra-choudhary",
         role: "Site Supervisor",
         name: "Devendra Choudhary",
         imageUrl: "/team/devendra-choudhary.jpg",
         imageAlt: "Portrait of site supervisor Devendra Choudhary.",
+      },
+      {
+        slug: "somraj",
+        role: "Designer",
+        name: "Somraj",
+        imageUrl: "/team/somraj.jpg",
+        imageAlt: "Portrait of designer Somraj.",
       },
     ],
   },
@@ -355,8 +353,6 @@ export const homeContent: HomeBaseContent = {
     href: "/contact",
   },
   footer: {
-    imageUrl: "/projects/banquet-hall-two/00-banquet-hall-two.jpg",
-    imageAlt: "Banquet hall interior designed by Vision Interiors.",
     navigationHeading: "Navigation",
     navigationLinks: [
       { label: "Home", href: "/" },

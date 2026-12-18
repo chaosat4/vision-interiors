@@ -24,7 +24,8 @@
 }
 
 .header {
-  max-width: 52rem;
+  /* Heading and intro use the left 60% of the section before wrapping. */
+  max-width: 60%;
 }
 
 .header h2 {
@@ -35,12 +36,10 @@
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: 0.012em;
-  max-width: 16ch;
 }
 
 .description {
   margin: 1.2rem 0 0;
-  max-width: 47rem;
   color: rgb(56 44 33 / 84%);
   font-size: clamp(0.88rem, 1vw, 1.02rem);
   line-height: 1.65;
@@ -146,16 +145,15 @@
 }
 
 .imagePanel {
+  position: relative;
   width: 100%;
   height: 100%;
   margin: 0;
 }
 
 .image {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
+  object-fit: cover;
+  object-position: center 20%;
   filter: saturate(90%) contrast(97%);
 }
 
@@ -216,6 +214,10 @@
 }
 
 @media (max-width: 980px) {
+  .header {
+    max-width: 100%;
+  }
+
   .layout {
     grid-template-columns: 1fr;
   }

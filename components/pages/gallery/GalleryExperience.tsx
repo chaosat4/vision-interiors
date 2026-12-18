@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import Pagination from "@/components/ui/Pagination";
+import SiteNav from "@/components/ui/SiteNav";
+import type { NavigationItem } from "@/content/content";
 import type { GalleryContent } from "@/content/gallery/gallery";
 import { bentoPlacements, bentoStyle } from "@/lib/bento";
 import type { GalleryImage } from "@/lib/gallery";
@@ -17,11 +18,20 @@ const IMAGES_PER_PAGE = 24;
 type GalleryExperienceProps = {
   content: GalleryContent;
   images: GalleryImage[];
+  brand: {
+    topLine: string;
+    bottomLine: string;
+  };
+  navigation: NavigationItem[];
+  ctaLabel: string;
 };
 
 export default function GalleryExperience({
   content,
   images,
+  brand,
+  navigation,
+  ctaLabel,
 }: GalleryExperienceProps) {
   const [page, setPage] = useState(1);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -206,14 +216,15 @@ export default function GalleryExperience({
 
       <div aria-hidden className={styles.texture} />
 
-      <header className={styles.topBar}>
-        <Link className={styles.back} href="/">
-          <span aria-hidden className={styles.backArrow}>
-            ←
-          </span>
-          {content.backLabel}
-        </Link>
-      </header>
+      <div className={styles.navWrap}>
+        <SiteNav
+          brand={brand}
+          brandHref="/"
+          ctaLabel={ctaLabel}
+          linkBase="/"
+          navigation={navigation}
+        />
+      </div>
 
       <header className={styles.header}>
         <p className={styles.eyebrow}>{content.eyebrow}</p>

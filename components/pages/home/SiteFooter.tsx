@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 import type { FooterContent } from "@/content/content";
 
 import styles from "./SiteFooter.module.css";
@@ -10,10 +8,6 @@ type SiteFooterProps = {
 };
 
 export default function SiteFooter({ footer, linkBase = "" }: SiteFooterProps) {
-  const imageStyle = {
-    backgroundImage: `url(${footer.imageUrl})`,
-  } as CSSProperties;
-
   const resolveHref = (href: string) =>
     href.startsWith("#") ? `${linkBase}${href}` : href;
 
@@ -21,15 +15,6 @@ export default function SiteFooter({ footer, linkBase = "" }: SiteFooterProps) {
     <footer className={styles.footer} id="footer">
       <div className={styles.inner}>
         <div className={styles.topGrid}>
-          <figure className={styles.mediaFrame}>
-            <div
-              aria-label={footer.imageAlt}
-              className={styles.media}
-              role="img"
-              style={imageStyle}
-            />
-          </figure>
-
           <nav className={styles.navigation}>
             <p className={styles.heading}>{footer.navigationHeading}</p>
             <div className={styles.navLinks}>

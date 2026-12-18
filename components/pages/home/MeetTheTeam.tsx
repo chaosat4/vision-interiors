@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 
@@ -66,22 +67,19 @@ export default function MeetTheTeam({ team }: MeetTheTeamProps) {
           <div className={styles.mediaColumn}>
             <div className={styles.imageFrame}>
               <div className={styles.imageTrack} style={trackStyle}>
-                {team.members.map((member) => {
-                  const panelStyle = {
-                    backgroundImage: `url(${member.imageUrl})`,
-                  } as CSSProperties;
-
-                  return (
-                    <figure className={styles.imagePanel} key={`image-${member.slug}`}>
-                      <div
-                        aria-label={member.imageAlt}
-                        className={styles.image}
-                        role="img"
-                        style={panelStyle}
-                      />
-                    </figure>
-                  );
-                })}
+                {team.members.map((member) => (
+                  <figure className={styles.imagePanel} key={`image-${member.slug}`}>
+                    {/* Eager: every portrait is ready before its name is hovered. */}
+                    <Image
+                      alt={member.imageAlt}
+                      className={styles.image}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 980px) 28rem, 27.2rem"
+                      src={member.imageUrl}
+                    />
+                  </figure>
+                ))}
               </div>
             </div>
 
