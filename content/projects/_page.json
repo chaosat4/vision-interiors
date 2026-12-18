@@ -9,6 +9,7 @@
   "collectionLabel": "Project Collection",
   "filtersLabel": "Filter projects by category",
   "emptyMessage": "No projects are available in this category yet.",
+  "heroImage": "/projects/hotel-reception-areas/00-hotel-reception-areas.jpg",
   "filters": [
     { "slug": "all", "label": "All" },
     { "slug": "residential", "label": "Residential" },

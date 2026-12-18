@@ -104,7 +104,7 @@ export default function ProjectsExperience({
   );
   const placements = bentoPlacements(pagedProjects.length);
 
-  const heroProject = projects[0];
+  const heroImage = content.heroImage ?? projects[0]?.imageUrl;
 
   return (
     <section className={styles.page} id="top">
@@ -127,7 +127,7 @@ export default function ProjectsExperience({
           <p className={styles.description}>{content.description}</p>
         </div>
 
-        {heroProject ? (
+        {heroImage ? (
           <div aria-hidden className={styles.heroMedia}>
             <Image
               alt=""
@@ -135,7 +135,7 @@ export default function ProjectsExperience({
               fill
               priority
               sizes="(max-width: 800px) 88vw, 42vw"
-              src={heroProject.imageUrl}
+              src={heroImage}
             />
             <span className={styles.heroMediaVeil} />
             <span className={styles.heroNumber}>01</span>

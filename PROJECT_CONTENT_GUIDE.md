@@ -67,6 +67,9 @@ file and missing field if the content is invalid.
 
 Edit `content/projects/_page.json` to change the Projects page heading,
 description, filter labels, metadata, and homepage Featured Works heading.
+`heroImage` sets the large image in the Projects page hero, as a path such as
+`/projects/hotel-reception-areas/00-hotel-reception-areas.jpg`. Remove it to
+use the first project's cover image instead.
 
 ## Check changes
 

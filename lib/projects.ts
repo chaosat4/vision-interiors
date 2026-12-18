@@ -70,6 +70,8 @@ export type ProjectsPageContent = {
   filtersLabel: string;
   emptyMessage: string;
   filters: ProjectCategoryOption[];
+  /** Image shown in the projects page hero; falls back to the first project's cover. */
+  heroImage?: string;
 };
 
 export type ProjectsSettings = ProjectsPageContent & {
@@ -345,6 +347,18 @@ export async function readProjects(): Promise<ProjectItem[]> {
   );
 }
 
+function parseHeroImage(value: unknown): string | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) {
+    fail(PAGE_CONTENT_FILE, '"heroImage" must be a site path such as "/projects/folder/image.jpg".');
+  }
+
+  return value;
+}
+
 export async function readProjectsSettings(): Promise<ProjectsSettings> {
   const value = await readJsonFile(PAGE_CONTENT_FILE);
 
@@ -387,6 +401,7 @@ export async function readProjectsSettings(): Promise<ProjectsSettings> {
     filtersLabel: requiredString(value, "filtersLabel", PAGE_CONTENT_FILE),
     emptyMessage: requiredString(value, "emptyMessage", PAGE_CONTENT_FILE),
     filters: parsedFilters,
+    heroImage: parseHeroImage(value.heroImage),
     featuredWorks: {
       eyebrow: requiredString(value.featuredWorks, "eyebrow", PAGE_CONTENT_FILE),
       heading: requiredString(value.featuredWorks, "heading", PAGE_CONTENT_FILE),
