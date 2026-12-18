@@ -209,9 +209,10 @@
 }
 
 .galleryGrid {
+  /* Placement comes from lib/bento.ts, which always fills every column. */
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: clamp(5rem, 7vw, 7rem);
+  grid-auto-rows: clamp(3.4rem, 5vw, 5.6rem);
   gap: clamp(0.65rem, 1vw, 1rem);
   width: min(94%, 1560px);
   margin: 0 auto;
@@ -219,27 +220,12 @@
 
 .galleryItem {
   position: relative;
-  grid-column: span 5;
-  grid-row: span 5;
-  min-height: 26rem;
+  grid-column: var(--bento-column, span 4);
+  grid-row: var(--bento-row, span 4);
+  min-width: 0;
   margin: 0;
   overflow: hidden;
   border: 1px solid rgb(239 223 199 / 12%);
-}
-
-.galleryItem:first-child {
-  grid-column: span 7;
-  grid-row: span 7;
-}
-
-.galleryItem:nth-child(3) {
-  grid-column: span 7;
-  grid-row: span 5;
-}
-
-.galleryItem:nth-child(4) {
-  grid-column: span 5;
-  grid-row: span 7;
 }
 
 .galleryImage {
@@ -376,25 +362,6 @@
   .facts {
     grid-column: 2;
   }
-
-  .galleryGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
-  }
-
-  .galleryItem,
-  .galleryItem:first-child,
-  .galleryItem:nth-child(3),
-  .galleryItem:nth-child(4) {
-    grid-column: span 1;
-    grid-row: auto;
-    min-height: 32rem;
-  }
-
-  .galleryItem:first-child {
-    grid-column: 1 / -1;
-    min-height: 42rem;
-  }
 }
 
 @media (max-width: 680px) {
@@ -417,14 +384,13 @@
 
   .galleryGrid {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
   }
 
-  .galleryItem,
-  .galleryItem:first-child,
-  .galleryItem:nth-child(3),
-  .galleryItem:nth-child(4) {
+  .galleryItem {
     grid-column: auto;
-    min-height: min(120vw, 35rem);
+    grid-row: auto;
+    aspect-ratio: 4 / 5;
   }
 
   .galleryItem figcaption {

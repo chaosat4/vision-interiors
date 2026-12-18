@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import Pagination from "@/components/ui/Pagination";
 import type { GalleryContent } from "@/content/gallery/gallery";
+import { bentoPlacements, bentoStyle } from "@/lib/bento";
 import type { GalleryImage } from "@/lib/gallery";
 
 import styles from "./GalleryExperience.module.css";
@@ -35,6 +36,7 @@ export default function GalleryExperience({
   const totalPages = Math.max(1, Math.ceil(total / IMAGES_PER_PAGE));
   const pageStart = (page - 1) * IMAGES_PER_PAGE;
   const pagedImages = images.slice(pageStart, pageStart + IMAGES_PER_PAGE);
+  const placements = bentoPlacements(pagedImages.length);
   const gridRef = useRef<HTMLUListElement>(null);
   const activeImage = activeIndex === null ? null : images[activeIndex];
 
@@ -253,7 +255,10 @@ export default function GalleryExperience({
                   tileRefs.current[index] = element;
                 }}
                 style={
-                  { "--reveal-delay": `${(index % 6) * 90}ms` } as CSSProperties
+                  {
+                    ...bentoStyle(placements[offset]),
+                    "--reveal-delay": `${(index % 6) * 90}ms`,
+                  } as CSSProperties
                 }
               >
                 <button

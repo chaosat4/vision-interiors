@@ -3,16 +3,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 import Pagination from "@/components/ui/Pagination";
 import SiteNav from "@/components/ui/SiteNav";
 import type { NavigationItem } from "@/content/content";
+import { bentoPlacements, bentoStyle } from "@/lib/bento";
 import type {
   ProjectFilter,
   ProjectItem,
   ProjectsPageContent,
 } from "@/lib/projects";
+import {
+  getProjectsViewServerSnapshot,
+  getProjectsViewSnapshot,
+  parseProjectsView,
+  saveProjectsScroll,
+  saveProjectsView,
+  subscribeProjectsView,
+  takeProjectsScroll,
+} from "@/lib/projectsViewState";
 
 import styles from "./ProjectsExperience.module.css";
 
@@ -36,9 +46,43 @@ export default function ProjectsExperience({
   navigation,
   ctaLabel,
 }: ProjectsExperienceProps) {
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
-  const [page, setPage] = useState(1);
   const collectionRef = useRef<HTMLDivElement>(null);
+
+  // Filter and page persist for the tab, so returning from a project shows the same view.
+  const storedView = useSyncExternalStore(
+    subscribeProjectsView,
+    getProjectsViewSnapshot,
+    getProjectsViewServerSnapshot,
+  );
+  const { filter: storedFilter, page: storedPage } = parseProjectsView(storedView);
+  const activeFilter: ProjectFilter =
+    content.filters.find((filter) => filter.slug === storedFilter)?.slug ?? "all";
+
+  const setView = useCallback((filter: ProjectFilter, nextPage: number) => {
+    saveProjectsView({ filter, page: nextPage });
+  }, []);
+
+  // Coming back from a project: put the visitor back where they were.
+  // Two frames lets the stored view render and the router finish its own scroll first.
+  useEffect(() => {
+    const top = takeProjectsScroll();
+
+    if (top === null) {
+      return;
+    }
+
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        window.scrollTo({ top, behavior: "instant" });
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
+  }, []);
 
   const visibleProjects = useMemo(
     () =>
@@ -52,11 +96,13 @@ export default function ProjectsExperience({
     1,
     Math.ceil(visibleProjects.length / PROJECTS_PER_PAGE),
   );
+  const page = Math.min(storedPage ?? 1, totalPages);
   const pageStart = (page - 1) * PROJECTS_PER_PAGE;
   const pagedProjects = visibleProjects.slice(
     pageStart,
     pageStart + PROJECTS_PER_PAGE,
   );
+  const placements = bentoPlacements(pagedProjects.length);
 
   const heroProject = projects[0];
 
@@ -117,8 +163,7 @@ export default function ProjectsExperience({
                 data-active={activeFilter === category.slug}
                 key={category.slug}
                 onClick={() => {
-                  setActiveFilter(category.slug);
-                  setPage(1);
+                  setView(category.slug, 1);
                 }}
                 type="button"
               >
@@ -138,10 +183,15 @@ export default function ProjectsExperience({
               <Link
                 aria-label={`View ${project.title}`}
                 className={styles.card}
-                data-layout={project.layout}
                 href={project.href}
                 key={project.slug}
-                style={{ "--card-delay": `${index * 85}ms` } as CSSProperties}
+                onClick={saveProjectsScroll}
+                style={
+                  {
+                    ...bentoStyle(placements[index]),
+                    "--card-delay": `${index * 85}ms`,
+                  } as CSSProperties
+                }
               >
                 <Image
                   alt={project.imageAlt}
@@ -180,7 +230,7 @@ export default function ProjectsExperience({
           currentPage={page}
           label="Projects pagination"
           onPageChange={(next) => {
-            setPage(next);
+            setView(activeFilter, next);
             collectionRef.current?.scrollIntoView({
               behavior: "smooth",
               block: "start",

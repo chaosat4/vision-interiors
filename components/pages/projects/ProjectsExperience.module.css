@@ -186,18 +186,18 @@
 }
 
 .grid {
+  /* Placement comes from lib/bento.ts, which always fills every column. */
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: dense;
-  grid-auto-rows: clamp(5.7rem, 7vw, 7rem);
+  grid-auto-rows: clamp(4.4rem, 5.6vw, 6rem);
   gap: clamp(0.7rem, 1.1vw, 1.1rem);
 }
 
 .card {
   position: relative;
-  grid-column: span 4;
-  grid-row: span 4;
-  min-height: 23rem;
+  grid-column: var(--bento-column, span 4);
+  grid-row: var(--bento-row, span 4);
+  min-width: 0;
   overflow: hidden;
   border: 1px solid rgb(239 224 202 / 16%);
   color: inherit;
@@ -206,21 +206,6 @@
   filter: blur(8px);
   transform: translateY(26px);
   animation: cardIn 900ms cubic-bezier(0.2, 0.84, 0.2, 1) var(--card-delay, 0ms) forwards;
-}
-
-.card[data-layout="feature"] {
-  grid-column: span 7;
-  grid-row: span 6;
-}
-
-.card[data-layout="wide"] {
-  grid-column: span 8;
-  grid-row: span 4;
-}
-
-.card[data-layout="portrait"] {
-  grid-column: span 5;
-  grid-row: span 6;
 }
 
 .cardImage {
@@ -349,16 +334,15 @@
     grid-auto-rows: auto;
   }
 
-  .card,
-  .card[data-layout="feature"],
-  .card[data-layout="wide"],
-  .card[data-layout="portrait"] {
+  .card {
     grid-column: span 1;
     grid-row: auto;
     min-height: 30rem;
   }
 
-  .card:nth-child(3n + 1) {
+  /* Full, half, half rhythm; a half card left alone at the end goes full width. */
+  .card:nth-child(3n + 1),
+  .card:nth-child(3n + 2):last-child {
     grid-column: 1 / -1;
     min-height: 36rem;
   }
@@ -409,10 +393,8 @@
   }
 
   .card,
-  .card[data-layout="feature"],
-  .card[data-layout="wide"],
-  .card[data-layout="portrait"],
-  .card:nth-child(3n + 1) {
+  .card:nth-child(3n + 1),
+  .card:nth-child(3n + 2):last-child {
     grid-column: auto;
     min-height: min(124vw, 34rem);
   }
