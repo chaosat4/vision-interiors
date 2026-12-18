@@ -54,23 +54,14 @@ export default function ClientTestimonials({
             <div className={styles.leftSlides}>
               {testimonials.items.map((item, index) => {
                 const isActive = index === safeActiveIndex;
-                const portraitStyle = {
-                  backgroundImage: `url(${item.detailImageUrl})`,
-                } as CSSProperties;
 
                 return (
                   <article
+                    aria-hidden={!isActive}
                     className={styles.leftSlide}
                     data-active={isActive}
                     key={item.slug}
                   >
-                    <div
-                      aria-label={item.detailImageAlt}
-                      className={styles.clientImage}
-                      role="img"
-                      style={portraitStyle}
-                    />
-
                     <div className={styles.quoteBlock}>
                       <p>{item.quotePrimary}</p>
                       <p>{item.quoteSecondary}</p>

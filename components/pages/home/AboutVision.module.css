@@ -35,6 +35,22 @@
   justify-items: center;
 }
 
+/* Frosted backing for the copy. --veil (0–1) is driven from scroll and only rises
+   while a floating card passes behind the text. */
+.plate {
+  --veil: 0;
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  padding: clamp(1.4rem, 2.6vw, 2.4rem) clamp(1.2rem, 3.6vw, 3.4rem);
+  border: 1px solid rgb(251 242 228 / calc(var(--veil) * 55%));
+  border-radius: 1.2rem;
+  background: rgb(224 212 195 / calc(var(--veil) * 78%));
+  box-shadow: 0 24px 60px rgb(30 22 15 / calc(var(--veil) * 16%));
+  -webkit-backdrop-filter: blur(calc(var(--veil) * 18px)) saturate(calc(100% - var(--veil) * 25%));
+  backdrop-filter: blur(calc(var(--veil) * 18px)) saturate(calc(100% - var(--veil) * 25%));
+}
+
 .eyebrow {
   margin: 0;
   color: rgb(72 57 43 / 62%);
@@ -52,14 +68,14 @@
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: 0.004em;
-  max-width: min(30ch, 94vw);
+  max-width: min(30ch, 100%);
   text-wrap: balance;
 }
 
 .description {
   margin: clamp(3rem, 6vw, 5.1rem) 0 0;
-  width: min(52rem, 92vw);
-  color: rgb(67 53 39 / 68%);
+  width: min(52rem, 100%);
+  color: rgb(67 53 39 / 78%);
   font-size: clamp(0.96rem, 1.08vw, 1.24rem);
   line-height: 1.55;
 }
@@ -143,7 +159,7 @@
   }
 
   .description {
-    width: min(56rem, 92vw);
+    width: min(56rem, 100%);
     font-size: 1.22rem;
   }
 
@@ -169,7 +185,7 @@
   .description {
     margin-top: clamp(2.1rem, 8vw, 3.2rem);
     font-size: 1rem;
-    width: min(40rem, 92vw);
+    width: min(40rem, 100%);
   }
 
   .floatingCard {
@@ -218,7 +234,7 @@
 
   .description {
     margin-top: 1.35rem;
-    width: min(23rem, 94vw);
+    width: min(23rem, 100%);
     font-size: 0.95rem;
   }
 
@@ -259,7 +275,7 @@
   }
 
   .description {
-    width: min(21.5rem, 94vw);
+    width: min(21.5rem, 100%);
     font-size: 0.9rem;
   }
 

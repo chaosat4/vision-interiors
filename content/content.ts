@@ -51,6 +51,8 @@ export type TeamMember = {
   name: string;
   imageUrl: string;
   imageAlt: string;
+  /** Optional longer introduction, shown where the team section displays bios (About page). */
+  bio?: string;
 };
 
 export type TeamContent = {
@@ -67,8 +69,6 @@ export type TestimonialItem = {
   role: string;
   quotePrimary: string;
   quoteSecondary: string;
-  detailImageUrl: string;
-  detailImageAlt: string;
   projectImageUrl: string;
   projectImageAlt: string;
 };
@@ -270,6 +270,27 @@ export const homeContent: HomeBaseContent = {
         imageUrl: "/team/sakshi-tiwari.jpg",
         imageAlt: "Portrait of 2D designer Sakshi Tiwari.",
       },
+      {
+        slug: "anurag",
+        role: "3D Visualizer",
+        name: "Anurag",
+        imageUrl: "/team/anurag.jpg",
+        imageAlt: "Portrait of 3D visualizer Anurag.",
+      },
+      {
+        slug: "somraj",
+        role: "Designer",
+        name: "Somraj",
+        imageUrl: "/team/somraj.jpg",
+        imageAlt: "Portrait of designer Somraj.",
+      },
+      {
+        slug: "devendra-choudhary",
+        role: "Site Supervisor",
+        name: "Devendra Choudhary",
+        imageUrl: "/team/devendra-choudhary.jpg",
+        imageAlt: "Portrait of site supervisor Devendra Choudhary.",
+      },
     ],
   },
   testimonials: {
@@ -284,8 +305,6 @@ export const homeContent: HomeBaseContent = {
           "Choosing Vision Interior was the best decision I made for my home renovation. They stayed within my budget, delivered on time, and the results were phenomenal.",
         quoteSecondary:
           "The team was approachable, and they took care of every little detail. I would highly recommend them to anyone looking for top- notch interior design services.",
-        detailImageUrl: "/projects/living-rooms-collection-one/01-living-rooms-collection-one.jpg",
-        detailImageAlt: "Living room interior by Vision Interiors.",
         projectImageUrl: "/projects/living-rooms-collection-one/00-living-rooms-collection-one.jpg",
         projectImageAlt: "Living room interior by Vision Interiors.",
       },
@@ -298,8 +317,6 @@ export const homeContent: HomeBaseContent = {
           "I am beyond impressed with Vision Interiors! They turned our ideas into a beautifully designed reality.",
         quoteSecondary:
           "Their expertise in hotel and resort interiors, combined with their exceptional landscaping work, sets them apart from others. Fantastic service, creative team, and timely delivery—what more could you ask for?",
-        detailImageUrl: "/projects/rooftop-restaurant/01-rooftop-restaurant.jpg",
-        detailImageAlt: "Rooftop restaurant interior by Vision Interiors.",
         projectImageUrl: "/projects/rooftop-restaurant/00-rooftop-restaurant.jpg",
         projectImageAlt: "Rooftop restaurant interior by Vision Interiors.",
       },
@@ -312,8 +329,6 @@ export const homeContent: HomeBaseContent = {
           "Working with Vision Interiors was an absolute pleasure! Their team is incredibly talented and transformed our resort into a masterpiece.",
         quoteSecondary:
           "The landscaping ideas were innovative, and the interiors radiate elegance. Highly recommend their services for creative and quality designs!",
-        detailImageUrl: "/projects/resort-two/01-resort-two.jpg",
-        detailImageAlt: "Resort designed by Vision Interiors.",
         projectImageUrl: "/projects/resort-two/00-resort-two.jpg",
         projectImageAlt: "Resort designed by Vision Interiors.",
       },
@@ -326,8 +341,6 @@ export const homeContent: HomeBaseContent = {
           "Vision Interiors is simply amazing! Their team took the time to understand our requirements and delivered designs that were both innovative and practical.",
         quoteSecondary:
           "The home interiors and outdoor spaces have received endless compliments. Highly recommended for anyone looking for top-notch interior and landscaping solutions in Noida & NCR!",
-        detailImageUrl: "/projects/living-rooms-collection-two/01-living-rooms-collection-two.jpg",
-        detailImageAlt: "Home interior by Vision Interiors.",
         projectImageUrl: "/projects/living-rooms-collection-two/00-living-rooms-collection-two.jpg",
         projectImageAlt: "Home interior by Vision Interiors.",
       },
@@ -354,10 +367,10 @@ export const homeContent: HomeBaseContent = {
     ],
     infoHeading: "Info",
     infoLines: [
-      "A: C-104, Block A, Sector 43, Noida, Uttar Pradesh 201303",
-      "E: info@visioninteriors.org.in",
-      "P: +91 87799 11603",
-      "H: Monday to Saturday, 10:00am - 6:00pm",
+      "C-104, Block A, Sector 43, Noida, Uttar Pradesh 201303",
+      "info@visioninteriors.org.in",
+      "+91 87799 11603",
+      "Monday to Saturday, 10:00am - 6:00pm",
     ],
     legalLinks: [],
     socialLinks: [
