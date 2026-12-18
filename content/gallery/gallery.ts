@@ -15,7 +15,6 @@ export type GalleryContent = {
     description: string;
     hint: string;
   };
-  backLabel: string;
   lightbox: {
     closeLabel: string;
     previousLabel: string;
@@ -44,7 +43,6 @@ export const galleryContent: GalleryContent = {
       "There are no images here yet. New photography is added as projects complete.",
     hint: "Drop image files into public/gallery to populate this page.",
   },
-  backLabel: "Back To Home",
   lightbox: {
     closeLabel: "Close",
     previousLabel: "Previous image",

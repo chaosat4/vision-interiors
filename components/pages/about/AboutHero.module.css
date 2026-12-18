@@ -1,5 +1,9 @@
 .hero {
   position: relative;
+  /* Nav first, copy pushed to the bottom in normal flow: on short screens the
+     hero grows instead of letting the heading slide under the navbar. */
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
@@ -36,11 +40,13 @@
 }
 
 .copy {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  left: clamp(1.2rem, 5vw, 4.6rem);
-  bottom: clamp(6.8rem, 14vh, 9.5rem);
   width: min(74rem, calc(100vw - 2.4rem));
+  margin-top: auto;
+  margin-left: clamp(1.2rem, 5vw, 4.6rem);
+  padding-top: clamp(3rem, 9vh, 6rem);
+  padding-bottom: clamp(6.8rem, 14vh, 9.5rem);
 }
 
 .eyebrow {
@@ -56,11 +62,12 @@
 }
 
 .copy h1 {
-  max-width: 13ch;
+  max-width: 18ch;
   margin: 0;
   color: rgb(250 240 224 / 96%);
   font-family: var(--font-display), "Times New Roman", serif;
-  font-size: clamp(3.2rem, 7.8vw, 7.9rem);
+  /* Scales with height too, so short laptop screens keep the heading on screen. */
+  font-size: clamp(2.6rem, min(6.4vw, 10.5vh), 7.4rem);
   font-weight: 500;
   line-height: 0.88;
   letter-spacing: 0.004em;
@@ -152,7 +159,7 @@
 
 @media (max-width: 720px) {
   .copy {
-    bottom: 7.2rem;
+    padding-bottom: 7.2rem;
   }
 
   .copy h1 {
