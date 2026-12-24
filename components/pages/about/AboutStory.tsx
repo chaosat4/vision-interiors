@@ -36,8 +36,6 @@ export default function AboutStory({ story }: AboutStoryProps) {
           </div>
           <figcaption>{story.imageCaption}</figcaption>
         </figure>
-
-        <blockquote className={styles.statement}>{story.statement}</blockquote>
       </div>
     </section>
   );

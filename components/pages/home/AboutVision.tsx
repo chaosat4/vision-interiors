@@ -41,20 +41,9 @@ const CARD_TIMELINES: FloatingTimeline[] = [
     rotation: -7,
   },
   {
-    entryStart: 0.24,
-    entryEnd: 0.46,
-    holdEnd: 0.66,
-    exitEnd: 0.84,
-    entryX: 0,
-    entryY: 32,
-    exitX: 0,
-    exitY: -50,
-    rotation: 0,
-  },
-  {
-    entryStart: 0.52,
-    entryEnd: 0.72,
-    holdEnd: 0.9,
+    entryStart: 0.3,
+    entryEnd: 0.52,
+    holdEnd: 0.8,
     exitEnd: 1,
     entryX: 44,
     entryY: 24,
@@ -77,19 +66,8 @@ const MOBILE_CARD_TIMELINES: FloatingTimeline[] = [
     rotation: -5,
   },
   {
-    entryStart: 0.26,
-    entryEnd: 0.54,
-    holdEnd: 1,
-    exitEnd: 1,
-    entryX: 0,
-    entryY: 20,
-    exitX: 0,
-    exitY: 0,
-    rotation: 0,
-  },
-  {
-    entryStart: 0.52,
-    entryEnd: 0.8,
+    entryStart: 0.4,
+    entryEnd: 0.7,
     holdEnd: 1,
     exitEnd: 1,
     entryX: 24,
@@ -100,7 +78,7 @@ const MOBILE_CARD_TIMELINES: FloatingTimeline[] = [
   },
 ];
 
-const POSITION_CLASSES = [styles.leftCard, styles.centerCard, styles.rightCard];
+const POSITION_CLASSES = [styles.leftCard, styles.rightCard];
 
 type AboutVisionProps = {
   about: AboutContent;
@@ -287,7 +265,7 @@ export default function AboutVision({ about }: AboutVisionProps) {
 
   const floatingCards = useMemo(
     () =>
-      about.images.slice(0, 3).map((image, index) => {
+      [about.images[0], about.images[2]].filter(Boolean).map((image, index) => {
         const timelineSet = isCompact ? MOBILE_CARD_TIMELINES : CARD_TIMELINES;
         const timeline = timelineSet[index] ?? timelineSet[timelineSet.length - 1];
         const motion = projectFloatingCard(progress, timeline);

@@ -24,8 +24,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(24rem, 1.08fr);
   grid-template-areas:
-    "copy figure"
-    "statement figure";
+    "copy figure";
   align-items: start;
   gap: clamp(3rem, 7vw, 8rem);
   width: min(92%, 1380px);
@@ -126,20 +125,6 @@
   background-color: rgb(78 62 47 / 38%);
 }
 
-.statement {
-  grid-area: statement;
-  max-width: 22ch;
-  margin: clamp(2.5rem, 5vw, 5rem) 0 0;
-  padding: 1.6rem 0 0 clamp(1.2rem, 2vw, 2rem);
-  border-top: 1px solid rgb(64 50 37 / 18%);
-  border-left: 1px solid rgb(64 50 37 / 18%);
-  color: rgb(39 30 22 / 90%);
-  font-family: var(--font-display), "Times New Roman", serif;
-  font-size: clamp(1.55rem, 2.2vw, 2.35rem);
-  font-weight: 500;
-  line-height: 1.08;
-}
-
 @media (max-width: 840px) {
   .section::before {
     display: none;
@@ -149,8 +134,7 @@
     grid-template-columns: 1fr;
     grid-template-areas:
       "copy"
-      "figure"
-      "statement";
+      "figure";
     gap: 3rem;
   }
 
@@ -168,10 +152,6 @@
 
   .imageFrame {
     aspect-ratio: 4 / 4.6;
-  }
-
-  .statement {
-    margin-top: 0;
   }
 }
 

@@ -17,7 +17,6 @@ export type AboutStoryContent = {
   imageUrl: string;
   imageAlt: string;
   imageCaption: string;
-  statement: string;
 };
 
 export type AboutPageContent = {
@@ -78,11 +77,9 @@ export const aboutPageContent: AboutPageContent = {
       "Our goal is to transform spaces into beautiful, functional environments that reflect the unique style and needs of our clients. We are committed to delivering innovative design solutions that inspire and enhance quality, with a focus on sustainability and cutting-edge trends.",
       "As a turnkey interior design and architecture studio, our team of architects, interior designers, project engineers, and skilled workers excels in time management, material management, and people management. Having worked with commercial and government bodies, we provide exceptional service and craftsmanship.",
     ],
-    imageUrl: "/projects/living-rooms-collection-one/00-living-rooms-collection-one.jpg",
-    imageAlt: "Living room interior designed by Vision Interiors.",
+    imageUrl: "/projects/executive-office/00-executive-office.jpg",
+    imageAlt: "Executive office interior designed by Vision Interiors.",
     imageCaption: "17+ years, 500+ finished projects.",
-    statement:
-      "Whether transforming a cosy home or a bustling commercial space, we strive to create environments that inspire and delight.",
   },
   team: {
     ...homeContent.team,

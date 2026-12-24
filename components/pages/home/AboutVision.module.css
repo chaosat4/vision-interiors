@@ -119,12 +119,6 @@
   z-index: 2;
 }
 
-.centerCard {
-  top: 58%;
-  left: 50%;
-  width: clamp(16.1rem, 22vw, 25.4rem);
-  z-index: 4;
-}
 
 .rightCard {
   top: 54%;
@@ -151,9 +145,6 @@
     width: clamp(20.2rem, 22vw, 30.5rem);
   }
 
-  .centerCard {
-    width: clamp(18.8rem, 20.8vw, 28.4rem);
-  }
 }
 
 @media (max-width: 1024px) {
@@ -177,10 +168,6 @@
     border-radius: 0.92rem;
   }
 
-  .centerCard {
-    width: clamp(13.2rem, 32vw, 17.2rem);
-    top: 60%;
-  }
 
   .leftCard {
     left: 14%;
@@ -232,10 +219,6 @@
     width: clamp(11.4rem, 45vw, 15.6rem);
   }
 
-  .centerCard {
-    width: clamp(12.2rem, 48vw, 17.4rem);
-    top: calc(73% - 25px);
-  }
 
   .leftCard {
     top: calc(74% - 25px);
@@ -267,10 +250,6 @@
     width: clamp(10.4rem, 43vw, 14rem);
   }
 
-  .centerCard {
-    width: clamp(11.2rem, 47vw, 15.4rem);
-    top: calc(74% - 25px);
-  }
 
   .leftCard {
     top: calc(75% - 25px);
