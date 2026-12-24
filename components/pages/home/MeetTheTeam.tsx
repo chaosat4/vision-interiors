@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import type { TeamContent } from "@/content/content";
 
@@ -14,6 +14,7 @@ type MeetTheTeamProps = {
 
 export default function MeetTheTeam({ team }: MeetTheTeamProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const mediaRef = useRef<HTMLDivElement>(null);
   const safeActiveIndex =
     team.members.length > 0 ? Math.min(activeIndex, team.members.length - 1) : 0;
 
@@ -51,6 +52,14 @@ export default function MeetTheTeam({ team }: MeetTheTeamProps) {
                     onFocus={() => {
                       setActiveIndex(index);
                     }}
+                    onClick={() => {
+                      setActiveIndex(index);
+
+                      // Stacked (mobile) layout: the portrait sits above the list, so bring it into view.
+                      if (window.matchMedia("(max-width: 980px)").matches) {
+                        mediaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
                     onMouseEnter={() => {
                       setActiveIndex(index);
                     }}
@@ -64,7 +73,7 @@ export default function MeetTheTeam({ team }: MeetTheTeamProps) {
             })}
           </ul>
 
-          <div className={styles.mediaColumn}>
+          <div className={styles.mediaColumn} ref={mediaRef}>
             <div className={styles.imageFrame}>
               <div className={styles.imageTrack} style={trackStyle}>
                 {team.members.map((member) => (
